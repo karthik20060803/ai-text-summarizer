@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summari — AI Text Summarizer</title>
+
+  <!-- Google Fonts: Playfair Display + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-mark">S</span>
+          <span class="logo-text">Summari</span>
+        </div>
+        <p class="tagline">Distill any text to its essence — powered by Gemini AI</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── MAIN ── -->
+  <main class="main-content">
+    <div class="container">
+      <div class="app-grid">
+
+        <!-- LEFT: Input Panel -->
+        <section class="panel panel-input" aria-label="Input text">
+          <div class="panel-header">
+            <h2 class="panel-title">Paste Your Text</h2>
+            <span class="word-badge" id="originalWordCount">0 words</span>
+          </div>
+
+          <textarea
+            id="inputText"
+            class="text-area"
+            placeholder="Paste an article, essay, research paper, report — anything you want condensed…"
+            aria-label="Text to summarize"
+          ></textarea>
+
+          <!-- Controls row -->
+          <div class="controls-row">
+            <div class="select-wrapper">
+              <label for="summaryType" class="control-label">Summary Length</label>
+              <select id="summaryType" class="custom-select" aria-label="Summary type">
+                <option value="short">⚡ Short — 2-3 sentences</option>
+                <option value="medium" selected>📄 Medium — 1 paragraph</option>
+                <option value="detailed">📖 Detailed — Full breakdown</option>
+              </select>
+            </div>
+
+            <button id="summarizeBtn" class="btn-summarize" type="button">
+              <span class="btn-text">
+                <i class="bi bi-stars"></i> Summarize
+              </span>
+              <!-- Spinner (hidden by default) -->
+              <span class="btn-spinner d-none">
+                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                Summarizing…
+              </span>
+            </button>
+          </div>
+
+          <!-- Error alert -->
+          <div id="errorAlert" class="error-alert d-none" role="alert">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <span id="errorMessage">Something went wrong.</span>
+          </div>
+        </section>
+
+        <!-- RIGHT: Output Panel -->
+        <section class="panel panel-output" id="outputPanel" aria-label="Summary output" aria-live="polite">
+
+          <!-- Empty state -->
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">
+              <i class="bi bi-file-text"></i>
+            </div>
+            <p class="empty-title">Your summary will appear here</p>
+            <p class="empty-sub">Paste text on the left and hit Summarize</p>
+          </div>
+
+          <!-- Result card (hidden until summary is ready) -->
+          <div class="result-card d-none" id="resultCard">
+            <div class="result-header">
+              <div class="result-meta">
+                <span class="result-type-badge" id="resultTypeBadge">Medium</span>
+                <div class="word-stats">
+                  <span class="stat">
+                    <i class="bi bi-body-text"></i>
+                    <strong id="statOriginal">0</strong> original words
+                  </span>
+                  <span class="stat-divider">→</span>
+                  <span class="stat">
+                    <i class="bi bi-lightning-charge-fill"></i>
+                    <strong id="statSummary">0</strong> summary words
+                  </span>
+                  <span class="compression-badge" id="compressionBadge">0% shorter</span>
+                </div>
+              </div>
+
+              <button id="copyBtn" class="btn-copy" type="button" title="Copy summary">
+                <i class="bi bi-clipboard" id="copyIcon"></i>
+                <span id="copyLabel">Copy</span>
+              </button>
+            </div>
+
+            <div class="result-body" id="summaryText"></div>
+          </div>
+
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built with Flask &amp; Gemini AI · <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Get your API key</a></p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
